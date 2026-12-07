@@ -106,7 +106,10 @@ const CustomSelect = ({ options, value, onChange }: CustomSelectProps) => {
             borderRadius: '8px',
             boxShadow: '0 8px 30px rgba(0,0,0,0.18)',
             zIndex: 9999,
-            overflow: 'hidden',
+            maxHeight: mobile ? '60vh' : '65vh',
+            overflowY: 'auto',
+            overflowX: 'hidden',
+            WebkitOverflowScrolling: 'touch',
           }}>
             {options.map((opt, idx) => (
               <button

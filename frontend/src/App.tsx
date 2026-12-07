@@ -27,6 +27,20 @@ const LANGUAGES = [
   { id: 'swift', name: 'Swift', version: '5.10' },
   { id: 'scala', name: 'Scala', version: '2.13' },
   { id: 'julia', name: 'Julia', version: '1.10' },
+  { id: 'zig', name: 'Zig', version: '0.13' },
+  { id: 'nim', name: 'Nim', version: '1.6' },
+  { id: 'crystal', name: 'Crystal', version: '1.13' },
+  { id: 'groovy', name: 'Groovy', version: '4.0' },
+  { id: 'racket', name: 'Racket', version: '8.2' },
+  { id: 'elixir', name: 'Elixir', version: '1.12' },
+  { id: 'erlang', name: 'Erlang', version: '24' },
+  { id: 'deno', name: 'Deno', version: 'Latest' },
+  { id: 'bun', name: 'Bun', version: 'Latest' },
+  { id: 'tcl', name: 'Tcl', version: '8.6' },
+  { id: 'awk', name: 'AWK', version: '5.1' },
+  { id: 'fortran', name: 'Fortran', version: '11' },
+  { id: 'nasm', name: 'NASM', version: '2.15' },
+  { id: 'prolog', name: 'Prolog', version: '8.4' },
 ];
 
 const FILE_NAMES: Record<string, string> = {
@@ -50,6 +64,20 @@ const FILE_NAMES: Record<string, string> = {
   swift: 'main.swift',
   scala: 'main.scala',
   julia: 'main.jl',
+  zig: 'main.zig',
+  nim: 'main.nim',
+  crystal: 'main.cr',
+  groovy: 'main.groovy',
+  racket: 'main.rkt',
+  elixir: 'main.exs',
+  erlang: 'main.erl',
+  deno: 'main.ts',
+  bun: 'main.ts',
+  tcl: 'main.tcl',
+  awk: 'main.awk',
+  fortran: 'main.f90',
+  nasm: 'main.asm',
+  prolog: 'main.pl',
 };
 
 const EXT: Record<string, string> = { 
@@ -57,7 +85,11 @@ const EXT: Record<string, string> = {
   javascript: 'js', kotlin: 'kt', lua: 'lua', php: 'php',
   python: 'py', rust: 'rs', bash: 'sh', typescript: 'ts',
   ruby: 'rb', dart: 'dart', r: 'R', perl: 'pl',
-  swift: 'swift', scala: 'scala', julia: 'jl'
+  swift: 'swift', scala: 'scala', julia: 'jl',
+  zig: 'zig', nim: 'nim', crystal: 'cr', groovy: 'groovy',
+  racket: 'rkt', elixir: 'exs', erlang: 'erl', deno: 'ts',
+  bun: 'ts', tcl: 'tcl', awk: 'awk', fortran: 'f90',
+  nasm: 'asm', prolog: 'pl'
 };
 
 const DEFAULT_CODE: Record<string, string> = {
@@ -81,6 +113,20 @@ const DEFAULT_CODE: Record<string, string> = {
   swift: 'import Foundation\n\nprint("Hello World")',
   scala: 'object Main extends App {\n  println("Hello World")\n}',
   julia: 'println("Hello World")',
+  zig: 'const std = @import("std");\n\npub fn main() !void {\n    std.debug.print("Hello World\\n", .{});\n}',
+  nim: 'echo "Hello World"',
+  crystal: 'puts "Hello World"',
+  groovy: 'println "Hello World"',
+  racket: '#lang racket\n(displayln "Hello World")',
+  elixir: 'IO.puts "Hello World"',
+  erlang: '-module(main).\n-export([main/1]).\n\nmain(_) ->\n    io:format("Hello World~n").',
+  deno: 'console.log("Hello World from Deno");',
+  bun: 'console.log("Hello World from Bun");',
+  tcl: 'puts "Hello World"',
+  awk: 'BEGIN { print "Hello World" }',
+  fortran: 'program hello\n    print *, "Hello World"\nend program hello',
+  nasm: 'section .data\n    msg db "Hello World", 10\n    len equ $ - msg\n\nsection .text\n    global _start\n_start:\n    mov rax, 1\n    mov rdi, 1\n    mov rsi, msg\n    mov rdx, len\n    syscall\n    mov rax, 60\n    xor rdi, rdi\n    syscall',
+  prolog: 'main :- write(\'Hello World\'), nl.',
 };
 
 function App() {

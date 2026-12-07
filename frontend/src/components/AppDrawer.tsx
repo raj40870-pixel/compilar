@@ -7,7 +7,7 @@ interface AppDrawerProps {
 }
 
 const INDUS_URL = 'https://www.phonepeappstore.com/apps/education/code-editor/app.code.editor/?page=details&id=app.code.editor';
-const PORTAL_URL = 'https://code-eidter-apk-website.vercel.app/';
+const PORTAL_URL = 'https://termcode-ide-website.pages.dev/';
 
 export const AppDrawer: React.FC<AppDrawerProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;

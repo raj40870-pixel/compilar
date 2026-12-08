@@ -8,6 +8,7 @@ interface AppDrawerProps {
 
 const INDUS_URL = 'https://www.phonepeappstore.com/apps/education/code-editor/app.code.editor/?page=details&id=app.code.editor';
 const PORTAL_URL = 'https://termcode-ide-website.pages.dev/';
+const GITHUB_URL = 'https://github.com/raj40870-pixel/CodeEditor-IDE';
 
 export const AppDrawer: React.FC<AppDrawerProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
@@ -22,7 +23,7 @@ export const AppDrawer: React.FC<AppDrawerProps> = ({ isOpen, onClose }) => {
             </div>
             <div>
               <div className="drawer-tag">Official Android Release • Indus Appstore</div>
-              <h3 className="drawer-title">Code Editor (TermCode IDE)</h3>
+              <h3 className="drawer-title">CodeEditor IDE - Mobile Coding</h3>
             </div>
           </div>
           <button className="drawer-close" onClick={onClose} aria-label="Close panel">
@@ -32,7 +33,7 @@ export const AppDrawer: React.FC<AppDrawerProps> = ({ isOpen, onClose }) => {
 
         <div className="drawer-body">
           <div className="drawer-intro">
-            While you code on our online compiler website, we've officially launched our native Android app — <strong>Code Editor (TermCode IDE)</strong> on PhonePe's Indus Appstore! Compile and run 15+ languages 100% offline directly on your phone.
+            While you code on our online compiler website, we've officially launched our open-source Android app — <strong>CodeEditor IDE - Mobile Coding</strong> on PhonePe's Indus Appstore! Compile and run 30+ languages 100% offline directly on your phone.
           </div>
 
           <div className="drawer-features">
@@ -40,7 +41,7 @@ export const AppDrawer: React.FC<AppDrawerProps> = ({ isOpen, onClose }) => {
               <Zap size={16} className="feat-ico feat-zap" />
               <div>
                 <strong>100% Offline Compilation</strong>
-                <p>Run C, C++, Python, Java OpenJDK, Rust, Go & 15+ stacks locally without internet.</p>
+                <p>Run C, C++, Python, Java OpenJDK 21, Rust, Go, Kotlin, Dart, Zig, Nim, Crystal &amp; 30+ stacks locally.</p>
               </div>
             </div>
 
@@ -98,12 +99,22 @@ export const AppDrawer: React.FC<AppDrawerProps> = ({ isOpen, onClose }) => {
                 <ExternalLink size={14} />
                 <span>Setup Guide &amp; Portal</span>
               </a>
+
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-drawer-portal"
+              >
+                <ExternalLink size={14} />
+                <span>Open Source GitHub (GPLv3)</span>
+              </a>
             </div>
           </div>
         </div>
 
         <div className="drawer-footer">
-          <span>Version 1.4.8 • Indus Appstore Verified • Android 7.0+</span>
+          <span>Live: v1.40 • v1.41 Coming Soon • Indus Appstore Verified • Android 7.0+</span>
         </div>
       </aside>
     </div>
